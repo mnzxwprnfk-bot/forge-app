@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101315" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Forge" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Forge — dagelijkse discipline</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <p class="eyebrow" id="date-label"></p>
+        <div class="title-row"><h1>FORGE<span>.</span></h1><button class="avatar" aria-label="Profiel">M</button></div>
+      </header>
+
+      <section class="hero-card">
+        <div class="score-copy"><p class="eyebrow">DAGELIJKSE SCORE</p><strong id="score">0</strong><span>/ 100</span></div>
+        <div class="ring" id="ring"><div><b id="ring-value">0%</b><small>klaar</small></div></div>
+        <p class="score-message" id="score-message">Elke rep telt. Start vandaag.</p>
+      </section>
+
+      <section class="streak-row">
+        <div><span>⚡</span><b id="streak">0 dagen</b><small>huidige streak</small></div>
+        <div><span>🏆</span><b id="level">Rookie</b><small>jouw level</small></div>
+        <div><span>✦</span><b id="xp">0 XP</b><small>totaal verdiend</small></div>
+      </section>
+
+      <section class="section-heading"><h2>Vandaag</h2><button id="add-habit">+ toevoegen</button></section>
+      <section class="habits" id="habits"></section>
+
+      <section class="section-heading"><h2>Snelle check-in</h2><span>voel je scherp?</span></section>
+      <section class="checkin">
+        <button data-mood="1">😵<small>Laag</small></button><button data-mood="2">🙂<small>Oké</small></button><button data-mood="3">🔥<small>Scherp</small></button>
+      </section>
+
+      <section class="section-heading"><h2>Coach inzicht</h2><span id="coach-tag">vandaag</span></section>
+      <article class="coach-card"><span class="coach-mark">✦</span><p id="coach-text">Je hoeft niet perfect te zijn. Kies één kleine actie en maak hem af.</p></article>
+    </main>
+
+    <nav>
+      <button class="active" data-tab="home">⌂<small>Vandaag</small></button>
+      <button data-tab="progress">◔<small>Progressie</small></button>
+      <button data-tab="focus">◉<small>Focus</small></button>
+      <button data-tab="profile">♙<small>Profiel</small></button>
+    </nav>
+
+    <dialog id="habit-dialog">
+      <form method="dialog">
+        <button class="close" value="cancel" aria-label="Sluiten">×</button>
+        <p class="eyebrow">NIEUWE GEWOONTE</p><h2>Bouw je standaard.</h2>
+        <label>Wat wil je doen?<input id="habit-name" placeholder="Bijv. 30 min wandelen" maxlength="48" required /></label>
+        <label>Type<select id="habit-icon"><option value="🏋️">Fitness</option><option value="🥗">Voeding</option><option value="📚">Focus</option><option value="💧">Gezondheid</option><option value="🧘">Mindset</option></select></label>
+        <button class="save" value="default">Toevoegen</button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
